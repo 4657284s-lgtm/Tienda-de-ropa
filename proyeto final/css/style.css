@@ -1,0 +1,335 @@
+/* ============================
+   RESET Y ESTILOS GENERALES
+============================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #f7d7d0ff;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ============================
+   BARRA DE NAVEGACIÓN
+============================ */
+header {
+    background: linear-gradient(to right, #720001ff); /* Ocre + Beige */
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    position: relative;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+/* MENÚ PRINCIPAL HORIZONTAL (DESKTOP) */
+header nav ul {
+    display: flex;          
+    flex-direction: row;    
+    align-items: center;    
+    gap: 20px;              
+}
+
+header nav li {
+    list-style: none;
+    position: relative;
+}
+
+header nav li a {
+    display: block;
+    padding: 8px 12px;
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+header nav li a:hover,
+header nav li a.activo {
+    font-weight: bold;
+    border-bottom: 2px solid #fff;
+}
+
+/* SUBMENÚS */
+header nav li.submenu ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    flex-direction: column; 
+    background: #720001ff;
+    padding: 10px 0;
+    border-radius: 5px;
+    min-width: 150px;
+}
+
+header nav li.submenu:hover ul {
+    display: flex;
+}
+
+header nav li.submenu ul li a {
+    padding: 8px 15px;
+    color: #fff;
+}
+
+header nav li.submenu ul li a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================
+   MENÚ RESPONSIVE (MÓVIL)
+============================ */
+.menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: white;
+    z-index: 1001; /* para que esté encima del overlay */
+}
+
+/* Ajustes overlay fullscreen */
+@media (max-width: 768px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    header nav {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: -100%;          /* oculto al inicio */
+        width: 100%;
+        height: 100vh;
+        background: rgba(0,0,0,0.95);
+        justify-content: center;
+        align-items: flex-start; /* logo arriba izquierda */
+        padding-left: 50px;
+        gap: 30px;
+        transition: right 0.3s ease;
+        border-radius: 0;
+        z-index: 999;
+    }
+
+    header nav.active {
+        right: 0; /* se muestra al activar */
+    }
+
+    header nav ul {
+        flex-direction: column;
+        gap: 25px;
+        width: 100%;
+        align-items: flex-start;
+    }
+
+    header nav li.submenu ul {
+        position: static;
+        display: none;
+        background: transparent;
+        padding: 0;
+    }
+
+    header nav li.submenu.active ul {
+        display: flex;
+        flex-direction: column;
+    }
+
+    header nav a {
+        text-align: left;
+        padding: 15px 0;
+        font-size: 1.5rem;
+        color: #fff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .menu-toggle span {
+    display: block;
+    height: 3px;
+    width: 25px;
+    margin: 5px auto;
+    background: #000;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Efecto cuando está activo */
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+}
+
+/* ============================
+   FORMULARIO DE CONTACTO
+============================ */
+main {
+    flex: 1;
+    padding: 30px;
+}
+
+.contenedor-form {
+    background: #fff;
+    max-width: 400px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.contenedor-form h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form input, form textarea {
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+form textarea {
+    resize: none;
+    height: 100px;
+}
+
+form button {
+    background: linear-gradient(to right, #720001ff, #af312aff);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+form button:hover {
+    opacity: 0.9;
+}
+
+/* ============================
+   PRODUCTOS Y CARRITO
+============================ */
+main.carrito-main {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+
+.lista-productos {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.producto {
+    background: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s;
+    width: 200px;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+}
+
+.producto img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.producto button {
+    background: linear-gradient(to right, #2196f3, #e91e63);
+    border: none;
+    padding: 10px 15px;
+    margin-top: 10px;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+/* Carrito */
+.carrito {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.carrito-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.carrito-botones {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.carrito-botones button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.carrito-botones button:hover {
+    opacity: 0.85;
+}
+
+.carrito-botones .comprar {
+    background: linear-gradient(to right, #4caf50, #2e7d32);
+    color: #fff;
+}
+
+.carrito-botones button:first-child {
+    background: #f44336;
+    color: #fff;
+}
+
+/* ============================
+   FOOTER
+============================ */
+footer {
+    text-align: center;
+    background: #af312aff;
+    color: #fff;
+    padding: 20px;
+}

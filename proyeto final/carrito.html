@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de Compras - FashionStore</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Barra de navegación -->
+  <header>
+    <h1>FashionStore</h1>
+    <div class="menu-toggle">☰</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li class="submenu">
+          <a href="#">Catálogo ▼</a>
+          <ul>
+            <li><a href="hombres.html">Hombres</a></li>
+            <li><a href="mujeres.html">Mujeres</a></li>
+            <li><a href="ninos.html">Niños</a></li>
+          </ul>
+        </li>
+        <li><a href="promociones.html">Promociones</a></li>
+        <li><a href="carrito.html" class="activo">Carrito</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="carrito-main">
+
+
+    <!-- Carrito -->
+    <section class="carrito">
+      <h2>🛒 Tu Carrito</h2>
+      <div id="carrito-items"></div>
+      <p id="carrito-total">Total: $0.00</p>
+      <div class="carrito-botones">
+        <button onclick="vaciarCarrito()">Vaciar Carrito</button>
+        <button class="comprar" onclick="confirmarCompra()">Confirmar Compra</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer>
+    <p>© 2025 FashionStore - Todos los derechos reservados</p>
+    <p>Tel: +503 1234-5678 | Email: contacto@fashionstore.com</p>
+    <p>Dirección: San Salvador, El Salvador</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const header = document.querySelector('header');
+    toggle.addEventListener('click', () => {
+      header.classList.toggle('active');
+    });
+  </script>
+</body>
+</html>
